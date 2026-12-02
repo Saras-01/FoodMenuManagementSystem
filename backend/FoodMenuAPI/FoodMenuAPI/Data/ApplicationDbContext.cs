@@ -13,6 +13,8 @@ namespace FoodMenuAPI.Data
 
         public DbSet<FoodItem> FoodItems { get; set; }
 
+        public DbSet<AdminUser> AdminUsers { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -23,6 +25,10 @@ namespace FoodMenuAPI.Data
 
             modelBuilder.Entity<FoodItem>()
                 .HasIndex(f => f.Name)
+                .IsUnique();
+
+            modelBuilder.Entity<AdminUser>()
+                .HasIndex(a => a.Email)
                 .IsUnique();
         }
     }
